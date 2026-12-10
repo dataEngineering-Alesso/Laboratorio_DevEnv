@@ -1,0 +1,46 @@
+# Mapa de destinos de despliegue.
+#
+# ORIGEN (dev): el workspace "Laboratorio" está conectado por Git integration a la
+# rama `dev`, carpeta `workspace/`. No se despliega desde aquí: Fabric hace commit
+# a `dev`, y de `dev` se pasa a `main` por Pull Request.
+#
+# DESTINOS: cada empresa tiene su workspace de prod (sin Git). Se despliega siempre
+# desde `main`, de a una empresa por ejecución.
+#
+# Rellena workspace_id con el GUID de cada workspace (viene en la URL del workspace
+# o en la salida de: az rest ... /v1/workspaces). El GUID no es un secreto.
+
+dev:
+  workspace: Laboratorio
+  rama: dev
+  carpeta_git: workspace
+  workspace_id: "d473e1ae-7ab2-4324-9462-bbaaffd8f32d"
+
+empresas:
+  Alesso:
+    nombre_workspace: Fabric_Alesso
+    workspace_id: "211ebba3-c852-4b22-9e47-df848f6af3cc"
+    environment: PROD_ALESSO
+
+  Converto:
+    nombre_workspace: Fabric_Converto
+    workspace_id: "e668ba1e-544d-4abd-859d-4b03f0d532d6"
+    environment: PROD_CONVERTO
+
+  CarlsJr:
+    nombre_workspace: Fabric_CarlsJr
+    workspace_id: "5a0719be-7ca4-4925-affe-bbd93fee70b1"
+    environment: PROD_CARLSJR
+
+  ESPS:
+    nombre_workspace: Fabric_ESPS
+    workspace_id: "34cee5cf-ca21-4188-af89-28b72763a81b"
+    environment: PROD_ESPS
+
+  Transpormex:
+    nombre_workspace: Fabric_Transpormex
+    workspace_id: "2dc2cf3c-5860-48cb-8bd0-e110580230ce"
+    environment: PROD_TRANSPORMEX
+
+# Opcional: si todas las empresas viven en el mismo tenant, o quieres validar la
+# sesión de `az login`, agrega tenant_id a cada empresa. Si se omite, no se valida.

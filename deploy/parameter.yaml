@@ -1,0 +1,15 @@
+# Reemplazos por ambiente para fabric-cicd.
+# Mientras este archivo solo tenga comentarios, deploy.py lo ignora.
+#
+# Las claves de `replace_value` deben coincidir con el `environment` de empresas.yml
+# (PRUEBA, PROD_ALESSO, PROD_CONVERTO, ...). El valor a buscar (`find_value`) es el que
+# aparece en Laboratorio (dev), por ejemplo el GUID del lakehouse o warehouse de dev.
+#
+# Ejemplo (descomenta y ajusta; verifica la sintaxis en la documentación de la
+# versión de fabric-cicd que tengas instalada):
+#
+# find_replace:
+#   - find_value: "<GUID del lakehouse en Laboratorio>"
+#     replace_value:
+#       PROD_CONVERTO: "<GUID del lakehouse en Fabric_Converto>"
+#       PROD_ALESSO: "<GUID del lakehouse en Fabric_Alesso>"
