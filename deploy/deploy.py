@@ -94,14 +94,12 @@ def main():
         fail(f"El workspace es '{nombre_real}', se esperaba '{esperado_nombre}'.")
 
     # 4. Carpetas a publicar: _shared + empresa
-    carpetas = ["_shared", origen]
-    existentes = [c for c in carpetas if (ROOT / "workspace" / c).exists()]
-    if origen not in existentes:
-        fail(f"No existe workspace/{origen}")
+    origen_dir = ROOT / "workspace" / origen
+    if not origen_dir.exists():
+            fail(f"No existe workspace/{origen}")
 
     with tempfile.TemporaryDirectory() as tmp:
-        for nombre in existentes:
-            shutil.copytree(ROOT / "workspace" / nombre, tmp, dirs_exist_ok=True)
+        shutil.copytree(origen_dir, tmp, dirs_exist_ok=True)
 
         # parameter.yml solo si tiene contenido real (no solo comentarios)
         param = ROOT / "deploy" / "parameter.yml"
@@ -114,7 +112,7 @@ def main():
 
         print(f"\nDestino : {nombre_real} ({cfg['workspace_id']})")
         print(f"Ambiente: {cfg['environment']}")
-        print(f"Carpetas: {existentes}")
+        print(f"Carpeta : workspace/{origen}")
         print(f"Tipos en alcance: {tipos}")
         print(f"Ítems en el repo: {dict(Counter(t for t, _ in items))}")
         print(f"Se publicarán {len(en_alcance)} ítems:")
